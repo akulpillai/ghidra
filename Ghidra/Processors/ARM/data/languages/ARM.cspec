@@ -304,6 +304,24 @@
     </unaffected>
   </prototype>
   
+  <!-- Twelve VERSION_7M mrs/msr constructors in ARMTHUMBinstructions.sinc model the move as a
+       RUNTIME privilege test, "b:1 = isCurrentModePrivileged(); if (!b) goto inst_next;" wrapped
+       around the real effect, so every Cortex-M special register access costs one basic block and
+       two CFG edges that exist in no source. Assuming the core is privileged folds the guard away
+       and leaves the effect. This is a modelling judgement, not a proof: Thread mode can run
+       unprivileged (CONTROL.nPRIV=1) and there the moves really do read as zero. It is the right
+       judgement for decompiled firmware, where all twelve are kernel operations and RTOS kernels,
+       ISRs and main run privileged. IDA and Binary Ninja both model mrs/msr as a plain intrinsic
+       with no test at all. -->
+  <callotherfixup targetop="isCurrentModePrivileged">
+    <pcode>
+      <output name="res"/>
+      <body><![CDATA[
+        res = 1;
+      ]]></body>
+    </pcode>
+  </callotherfixup>
+
   <callotherfixup targetop="setISAMode">
     <pcode incidentalcopy="true">
       <input name="newTB"/>
