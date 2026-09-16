@@ -36,20 +36,12 @@ userops actually needing change have **3 call sites each, 12 in total**. The rem
 `VectorFloatToUnsignedRound` — fixed-point and explicit-rounding variants with **different semantics**
 that must not be touched. Always word-boundary match (`\bName\(`) and count per name before editing.
 
-## 4. Documentation lives in PCodeBCSD, not here
+## 4. No project narrative in this repo
 
-**Every change in this fork must have a corresponding entry in
-`/evaldisk/akul/pcode/PCodeBCSD/docs/GHIDRA-CHANGES.md`**, because that file is what the paper draws on.
-Each entry records:
-
-- the measurement that motivated the change
-- exact files and line numbers
-- the commit SHA in this fork
-- measured before/after on the project's corpora
-- **the fidelity cost** — what semantic information the change discards
-
-A fork commit without a `GHIDRA-CHANGES.md` entry is incomplete. Do not write project narrative,
-results tables, or rationale into files in this repo; keep this repo's history clean and specific.
+Do not write project narrative, results tables, or rationale into files here; keep this repo's history
+clean and specific. The commit message is where a change explains itself — the measurement that
+motivated it, the exact files and lines, before/after numbers, and **the fidelity cost**, meaning what
+semantic information the change discards. Everything beyond that belongs in PCodeBCSD.
 
 ## 5. Upstreamability
 
